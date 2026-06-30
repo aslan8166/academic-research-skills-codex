@@ -43,6 +43,10 @@ must report that degraded behavior.
   plan. It is read-only and safe to run in tests.
 - `scripts/ars_codex_quality_gates.py` validates adapter packaging, hook safety,
   reviewer independence fixtures, and upstream lock provenance.
+- `scripts/ars_codex_pubmed_pipeline.py` is a standalone, stdlib-only PubMed
+  corpus pipeline (fetch -> parse -> extract -> metrics -> report -> analysis).
+  Only the fetch stage touches the network; offline runs and tests use saved
+  efetch XML via `--input-xml` or an injected fetcher.
 - `agents/*.md` are Codex subagent templates. They point back to vendored ARS
   source prompts rather than duplicating upstream prompt bodies.
 - `compatibility-matrix.md` records Claude Code parity, remaining gaps, and
@@ -68,6 +72,11 @@ Run the adapter smoke/parity checks from the repository root:
 ```bash
 python3 skills/academic-research-suite/codex/scripts/ars_codex_quality_gates.py all
 python3 -m pytest skills/academic-research-suite/codex/tests
+
+# Offline smoke test for the PubMed pipeline (no network):
+python3 skills/academic-research-suite/codex/scripts/ars_codex_pubmed_pipeline.py \
+  --input-xml skills/academic-research-suite/codex/tests/fixtures/pubmed_efetch_sample.xml \
+  --format md
 ```
 
 Run upstream validators from the vendored ARS root as needed:

@@ -4,6 +4,20 @@ All notable changes to the Codex package are documented here.
 
 ## Unreleased
 
+### What's Changed
+- Added a standalone PubMed corpus pipeline under the Codex adapter at
+  `codex/scripts/ars_codex_pubmed_pipeline.py`. It runs a deterministic
+  six-stage flow — fetch, parse, extract, metrics, report, analysis — over a
+  PubMed query and emits either a JSON result or a Markdown corpus report.
+- The pipeline depends only on the Python standard library. Network I/O is
+  isolated to the `fetch` stage (NCBI E-utilities), and every other stage is a
+  pure function, so offline runs and tests work from saved efetch XML via
+  `--input-xml` or an injected fetcher.
+- Added `codex/tests/test_pubmed_pipeline.py` and the
+  `codex/tests/fixtures/pubmed_efetch_sample.xml` fixture covering parsing,
+  extraction edge cases (MedlineDate years, missing abstracts), metrics,
+  reporting, analysis heuristics, and the CLI.
+
 ## [0.1.11] - 2026-06-06
 
 ### What's Changed
